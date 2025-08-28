@@ -22,6 +22,7 @@ class CategoryModel extends Category {
       name: json['strCategory'] ?? '',
       thumbnail: json['strCategoryThumb'] ?? '',
       description: json["strCategoryDescription"] ?? '',
+      
       );
    }
 }
