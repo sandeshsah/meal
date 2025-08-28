@@ -20,7 +20,7 @@ class CategoryPage extends StatelessWidget {
         return CategoryCubit(usecase)..fetchCategories();
       },
 
-      
+
       child: Scaffold(
         appBar: AppBar(title: const Text("Meal Categories")),
         body: BlocBuilder<CategoryCubit, CategoryState>(
@@ -32,10 +32,15 @@ class CategoryPage extends StatelessWidget {
                 itemCount: state.categories.length,
                 itemBuilder: (context, index) {
                   final category = state.categories[index];
+
                   return ListTile(
                     leading: Image.network(category.thumbnail, width: 50),
                     title: Text(category.name),
-                    subtitle: Text(category.description, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    subtitle: Text(
+                      category.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis
+                      ),
                   );
                 },
               );
