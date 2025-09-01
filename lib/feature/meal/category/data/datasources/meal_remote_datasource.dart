@@ -15,11 +15,37 @@ class MealRemoteDatasourceImpl implements MealRemoteDatasource {
   });
 
 
-  Future<List<CategoryModel>> getAllCategories() async {
+Future<List<CategoryModel>> getAllCategories() async {
+  try {
     final response = await client.get("https://www.themealdb.com/api/json/v1/1/categories.php");
-    final data = response.data['categories'] as List;
-    return data.map((json) => CategoryModel.fromJson(json)).toList();
+
+    if (response.statusCode == 200) {
+      final data = response.data;
+
+      if (data != null && data['categories'] != null) {
+        final List categories = data['categories'];
+        return categories.map((json) => CategoryModel.fromJson(json)).toList();
+      } else {
+        return [];
+        //throw Exception("No categories found in API response");
+      }
+    } else {
+      throw Exception("Failed to load categories: ${response.statusCode}");
+    }
+  } catch (e) {
+    print('Error fetching categories: $e');
+    return [];
+    //throw Exception("Error fetching categories: $e");
   }
+}
+
+
+
+  // Future<List<CategoryModel>> getAllCategories() async {
+  //   final response = await client.get("https://www.themealdb.com/api/json/v1/1/categories.php");
+  //   final data = response.data['categories'] as List;
+  //   return data.map((json) => CategoryModel.fromJson(json)).toList();
+  // }
 
   // Future<List<CategoryModel>> getAllCategory() async{
   //   try{

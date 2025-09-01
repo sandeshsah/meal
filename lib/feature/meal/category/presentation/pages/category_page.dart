@@ -1,29 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:dio/dio.dart';
-import 'package:meal/feature/meal/category/data/datasources/meal_remote_datasource.dart';
-import 'package:meal/feature/meal/category/data/repositories/meal_repository_impl.dart';
-import 'package:meal/feature/meal/category/domain/usecase/get_all_category.dart';
 import 'package:meal/feature/meal/category/presentation/cubit/category_cubit.dart';
+import 'package:meal/feature/meal/category/presentation/pages/category_meal_page.dart';
 
 class CategoryPage extends StatelessWidget {
   const CategoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) {
-        final dio = Dio();
-        final datasource = MealRemoteDatasourceImpl(client: dio);
-        final repository = MealRepositoryImpl(remoteDatasource: datasource);
-        final usecase = GetAllCategories(repository);
-        return CategoryCubit(usecase)..fetchCategories();
-      },
+    return 
 
 
-      child: Scaffold(
+        Scaffold(
         appBar: AppBar(title: const Text("Meal Categories")),
-        body: BlocBuilder<CategoryCubit, CategoryState>(
+        body: 
+        BlocBuilder<CategoryCubit, CategoryState>(
           builder: (context, state) {
             if (state is CategoryLoading) {
               return const Center(child: CircularProgressIndicator());
@@ -41,6 +32,11 @@ class CategoryPage extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis
                       ),
+                      onTap: (){
+                        Navigator.push(context,
+                        MaterialPageRoute(builder: (_)=>
+                        CategoryMealPage(categoryName: category.name)));
+                      },
                   );
                 },
               );
@@ -50,7 +46,6 @@ class CategoryPage extends StatelessWidget {
             return const Center(child: Text("Press button to load categories"));
           },
         ),
-      ),
-    );
+      );
   }
 }

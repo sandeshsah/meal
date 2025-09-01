@@ -11,4 +11,6 @@ class GetAllCategories {
   Future<List<CategoryModel>> call() async{
     return await repository.getAllCategories();
   }
+
+
 }
